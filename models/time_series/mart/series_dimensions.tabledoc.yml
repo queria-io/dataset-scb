@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 系列の分類
+  en: Dimensions of series
+description:
+  ja: |-
+    系列ごとの地域・性別・年齢・産業・品目などの分類です。1 行が 1 系列の 1 つの分類です。分類の種類は統計表ごとに違います。
+  en: |-
+    Region, sex, age, industry, product and other dimensions of each series. One row is one dimension of one series. Dimensions differ by table.
+primary_key: [series_id, dimension]
+sources: [scb]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: series_id
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: series の series_id と同じ
+      en: Same as series_id in series
+    dimension: categorical
+  - name: dimension
+    title:
+      ja: 分類の種類（英語）
+      en: Dimension
+    description:
+      ja: 配布元の分類の名前。region は地域、sex は性別、age は年齢、observations は値の種類（人数、割合、指数など）
+      en: Name of the dimension in the source, such as region, sex and age. observations is the measure, such as a count, rate or index
+    dimension: categorical
+  - name: position
+    title:
+      ja: 分類の順番
+      en: Position
+  - name: code
+    title:
+      ja: 項目コード
+      en: Member code
+    description:
+      ja: 配布元の項目コード。同じ分類名でも、統計表によってコードの付け方が違うことがある
+      en: Member code in the source. The same dimension may use different codes in different tables
+  - name: name
+    title:
+      ja: 項目名（英語）
+      en: Member name
+    dimension: categorical

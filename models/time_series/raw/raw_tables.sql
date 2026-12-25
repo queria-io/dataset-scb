@@ -1,0 +1,1 @@
+select * from read_json('data/tables.ndjson', format = 'newline_delimited', columns = {'table_id': 'VARCHAR', 'title': 'VARCHAR', 'subject': 'VARCHAR', 'first_period': 'VARCHAR', 'last_period': 'VARCHAR', 'released_at': 'VARCHAR', 'source_url': 'VARCHAR'})

@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 統計表の注記
+  en: Table notes
+description:
+  ja: |-
+    統計表に付いている注記です。1 行が 1 つの統計表の 1 つの注記です。定義の変更や、値を比べるときの注意が書かれています。統計表全体への注記では dimension と code が NULL、分類への注記では code だけが NULL です。
+  en: |-
+    Notes attached to the tables, such as changes in definitions and cautions for comparison. One row is one note of one table. dimension and code are NULL for notes on the whole table, and code is NULL for notes on a whole dimension.
+primary_key: [table_id, note_id]
+sources: [scb]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: note_id
+    title:
+      ja: 注記の番号
+      en: Note ID
+  - name: dimension
+    title:
+      ja: 注記の付いた分類（英語）
+      en: Dimension
+    description:
+      ja: series_dimensions の dimension と同じ。時期への注記では year・half-year・quarter・month
+      en: Same as dimension in series_dimensions. year, half-year, quarter or month for notes on periods
+    dimension: categorical
+  - name: code
+    title:
+      ja: 注記の付いた項目のコード
+      en: Member code
+    description:
+      ja: series_dimensions の code と同じ。時期への注記では observations の reference_period
+      en: Same as code in series_dimensions, or reference_period in observations for notes on periods
+  - name: note
+    title:
+      ja: 注記（英語）
+      en: Note
