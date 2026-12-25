@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 系列の値
+  en: Observations
+description:
+  ja: |-
+    系列ごとの値です。1 行が 1 系列の 1 時期です。
+
+    - 値の単位は series の unit と title を見てください。題名に単位が書かれている系列もあります
+    - 値は後から改定されます。この表は最新の公表の値だけを持ちます
+    - 値の無い行も入っています。理由は status_code にあります
+    - 人口（TAB4365・TAB5890・TAB6667・TAB6574・TAB628）は、その年の 12 月 31 日の値です
+  en: |-
+    Values of each series. One row is one period of one series.
+
+    - See unit and title in series for the unit. Some series state the unit in the title
+    - Values are revised later. The table holds only the latest release
+    - Rows without a value are included, with the reason in status_code
+    - Population (TAB4365, TAB5890, TAB6667, TAB6574 and TAB628) is as of December 31 of the year
+primary_key: [series_id, period_start]
+sources: [scb]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: series_id
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: series の series_id と同じ
+      en: Same as series_id in series
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 時期の初日
+      en: Start of the period
+    description:
+      ja: 月は 1 日、四半期と半年は最初の月の 1 日、年は 1 月 1 日
+      en: First day of the month, quarter, half year or year
+  - name: reference_period
+    title:
+      ja: 時期の表記
+      en: Reference period
+    description:
+      ja: 配布元の書き方のまま。例は 2026、2026H1（上半期）、2026K3（第 3 四半期）、2026M07（7 月）
+      en: As written in the source, such as 2026, 2026H1 for the first half, 2026K3 for the third quarter or 2026M07 for July
+  - name: value
+    title:
+      ja: 値
+      en: Value
+  - name: status_code
+    title:
+      ja: 値の印
+      en: Status
+    description:
+      ja: 値が無い理由。例は ..（利用できない、または精度が低く公表しない）。値がある行は NULL
+      en: Reason for a missing value, such as .. for not available or too uncertain to be published. NULL for rows with a value
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: スウェーデン統計局の統計表のページ
+      en: The page of the table on the Statistics Sweden website

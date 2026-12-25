@@ -1,0 +1,25 @@
+name: "scb"
+version: "1.0.0"
+
+profile: "scb"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  scb:
+    +database: scb
+    +materialized: table
+    time_series:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

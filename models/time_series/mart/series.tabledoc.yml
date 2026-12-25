@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 系列の一覧
+  en: Series
+description:
+  ja: |-
+    統計表に入っている系列です。1 行が 1 系列です。
+
+    - 地域は area_name、地域のほかの分類は title に並んでいます。分類ごとに探すときは series_dimensions を使ってください
+    - 1 つの統計表に、全国・県・市町村の系列や、実数・割合・誤差の幅の系列が一緒に入っています。集計する前に絞り込んでください
+  en: |-
+    Series in the tables. One row is one series.
+
+    - area_name holds the area, and title lists the other dimensions. Use series_dimensions to search by dimension
+    - One table mixes series for the country, counties and municipalities, and series for levels, rates and margins of error. Filter them before aggregating
+primary_key: [series_id]
+sources: [scb]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: series_id
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: 統計表 ID と、時期のほかの分類の項目コードを、分類の順に / でつないだもの。例は TAB6598/00/0000080H（消費者物価指数の総合）
+      en: Table ID and the member codes of all dimensions except time, joined with slashes in dimension order, such as TAB6598/00/0000080H for the all-items Consumer Price Index
+  - name: title
+    title:
+      ja: 題名（英語）
+      en: Title
+    description:
+      ja: 地域のほかの分類の項目名を並べたもの
+      en: Names of the members of each dimension except region
+  - name: area_name
+    title:
+      ja: 地域名（英語）
+      en: Area name
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 全国は 00、県（län）は 2 桁、市町村（kommun）は 4 桁。住宅などの統計表には、大都市圏（0010 など）や、県をまとめた地方（RIKS1 など）のコードもある。地域の分類が無い統計表では 00
+      en: 00 for Sweden, 2 digits for counties and 4 digits for municipalities. Housing and some other tables also have codes for metropolitan areas, such as 0010, and groups of counties, such as RIKS1. 00 for tables without a region dimension
+  - name: unit
+    title:
+      ja: 単位（英語）
+      en: Unit
+    dimension: categorical
+  - name: decimal_places
+    title:
+      ja: 小数点以下の桁数
+      en: Decimal places
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: スウェーデン統計局の統計表のページ
+      en: The page of the table on the Statistics Sweden website

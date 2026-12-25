@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 統計表の一覧
+  en: Tables
+description:
+  ja: |-
+    収録しているスウェーデン統計局の統計表です。1 行が 1 つの統計表です。
+  en: |-
+    Statistics Sweden tables in this dataset. One row is one table.
+primary_key: [table_id]
+sources: [scb]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: スウェーデン統計局の API で使う ID。例は TAB6598
+      en: ID used in the API of Statistics Sweden, such as TAB6598
+  - name: title
+    title:
+      ja: 題名（英語）
+      en: Title
+  - name: subject
+    title:
+      ja: 分野（英語）
+      en: Subject
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: monthly は月、quarterly は四半期、half_yearly は半年、annual は年
+      en: One of monthly, quarterly, half_yearly and annual
+    dimension: categorical
+  - name: first_period
+    title:
+      ja: 最初の時期
+      en: First period
+    description:
+      ja: observations の reference_period と同じ書き方
+      en: Written in the same way as reference_period in observations
+  - name: last_period
+    title:
+      ja: 最後の時期
+      en: Last period
+    description:
+      ja: observations の reference_period と同じ書き方
+      en: Written in the same way as reference_period in observations
+  - name: released_at
+    title:
+      ja: 公表日時（UTC）
+      en: Release time (UTC)
+    description:
+      ja: スウェーデン統計局が最後に公表した日時
+      en: When Statistics Sweden last released the table
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: スウェーデン統計局の統計表のページ
+      en: The page of the table on the Statistics Sweden website

@@ -1,0 +1,1 @@
+select * from read_json('data/members.ndjson', format = 'newline_delimited', columns = {'table_id': 'VARCHAR', 'position': 'VARCHAR', 'dimension_id': 'VARCHAR', 'dimension': 'VARCHAR', 'code': 'VARCHAR', 'name': 'VARCHAR', 'unit': 'VARCHAR', 'decimal_places': 'VARCHAR'})
