@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from itertools import batched, product
 from math import prod
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request
 
 import duckdb
@@ -32,6 +33,8 @@ USER_AGENT = "dataset-scb"
 MAX_VALUES = 100_000
 # 要求の間隔（秒）。配布元の案内にある上限は 10 秒に 10 回
 INTERVAL = 1.1
+# 404 のあとの待ち時間（秒）。配布元は、ある表にも一時的に 404 を返すことがある
+NOT_FOUND_WAITS = (30, 60, 120)
 
 # 収録する表。キーは API の表 ID、値は表のページの URL に付く名前（API の応答には無い）
 TABLES = {
@@ -86,10 +89,19 @@ SMALL_AREA = re.compile(r"\d{4}([A-C]\d{4}|R\d{3})")
 
 
 def call(path: str, body: dict | None = None) -> dict:
-    time.sleep(INTERVAL)
     data = json.dumps(body).encode() if body else None
     headers = {"User-Agent": USER_AGENT, "Content-Type": "application/json"}
-    return json.loads(request(Request(f"{ROOT}/{path}", data=data, headers=headers), lambda r: r.read(), timeout=120))
+    req = Request(f"{ROOT}/{path}", data=data, headers=headers)
+    for wait in (*NOT_FOUND_WAITS, None):
+        time.sleep(INTERVAL)
+        try:
+            return json.loads(request(req, lambda r: r.read(), timeout=120))
+        except HTTPError as error:
+            if error.code != 404 or wait is None:
+                raise
+            logger.warning("retry in %ds: %s (%s)", wait, req.full_url, error)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def clean(text: str) -> str:
