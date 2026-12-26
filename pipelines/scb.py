@@ -33,8 +33,10 @@ USER_AGENT = "dataset-scb"
 MAX_VALUES = 100_000
 # 要求の間隔（秒）。配布元の案内にある上限は 10 秒に 10 回
 INTERVAL = 1.1
-# 404 のあとの待ち時間（秒）。配布元は、ある表にも一時的に 404 を返すことがある
-NOT_FOUND_WAITS = (30, 60, 120)
+# 配布元は、ある表にも一時的に 404 や 500 を返し、すぐ後の同じ要求には答えることがある。
+# 長く待つより回数を増やすほうが通るので、短い間隔（秒）で繰り返す
+ATTEMPTS = 10
+RETRY_WAIT = 5
 
 # 収録する表。キーは API の表 ID、値は表のページの URL に付く名前（API の応答には無い）
 TABLES = {
@@ -92,15 +94,15 @@ def call(path: str, body: dict | None = None) -> dict:
     data = json.dumps(body).encode() if body else None
     headers = {"User-Agent": USER_AGENT, "Content-Type": "application/json"}
     req = Request(f"{ROOT}/{path}", data=data, headers=headers)
-    for wait in (*NOT_FOUND_WAITS, None):
+    for attempt in range(1, ATTEMPTS + 1):
         time.sleep(INTERVAL)
         try:
             return json.loads(request(req, lambda r: r.read(), timeout=120))
         except HTTPError as error:
-            if error.code != 404 or wait is None:
+            if error.code not in (404, 500) or attempt == ATTEMPTS:
                 raise
-            logger.warning("retry in %ds: %s (%s)", wait, req.full_url, error)
-            time.sleep(wait)
+            logger.warning("attempt %d: %s (%s)", attempt, req.full_url, error)
+            time.sleep(RETRY_WAIT)
     raise AssertionError("unreachable")
 
 
