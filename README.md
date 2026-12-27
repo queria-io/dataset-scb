@@ -63,3 +63,7 @@ QUALIFY o.period_start = max(o.period_start) OVER ()
 ORDER BY population DESC
 LIMIT 10;
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
