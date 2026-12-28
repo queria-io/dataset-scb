@@ -13,17 +13,29 @@ description:
 
     Values are as published by Statistics Sweden. Queria brings the different layouts of the tables into one shape.
 topics:
-  - スウェーデン
-  - Sweden
-  - 人口
-  - 雇用
-  - 失業率
-  - 消費者物価指数
-  - GDP
-  - 所得
-  - 住宅価格
-  - 家賃
-  - 貿易
+  ja:
+    - スウェーデン
+    - Sweden
+    - 人口
+    - 雇用
+    - 失業率
+    - 消費者物価指数
+    - GDP
+    - 所得
+    - 住宅価格
+    - 家賃
+    - 貿易
+  en:
+    - Sweden
+    - population
+    - employment
+    - unemployment rate
+    - consumer price index
+    - GDP
+    - income
+    - house prices
+    - rent
+    - trade
 synonyms:
   - Statistics Sweden
   - SCB
