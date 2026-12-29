@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: time_series.series_dimensions
 title:
   ja: 系列の分類
   en: Dimensions of series
